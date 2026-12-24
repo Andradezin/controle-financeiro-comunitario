@@ -17,6 +17,7 @@ body {
 .verde strong { color: #34d399; }
 .vermelho strong { color: #f87171; }
 .azul strong { color: #60a5fa; }
+.box.negativo strong { color: #f87171; }
 
 .painel {
   background: #111827;
@@ -88,11 +89,9 @@ li {
 }
 .nome { font-weight: 600; }
 .hora { display: block; font-size: 12px; color: #64748b; }
+.direita { display: flex; align-items: center; gap: 10px; }
 .mais { color: #34d399; font-weight: 700; font-size: 17px; }
 .menos { color: #f87171; font-weight: 700; font-size: 17px; }
-.vazio { color: #64748b; text-align: center; padding: 18px 0; margin: 0; }
-.box.negativo strong { color: #f87171; }
-.direita { display: flex; align-items: center; gap: 10px; }
 .btn-apagar {
   background: none;
   border: 1px solid #334155;
@@ -105,4 +104,4 @@ li {
   cursor: pointer;
 }
 .btn-apagar:hover { border-color: #ef4444; color: #f87171; }
-
+.vazio { color: #64748b; text-align: center; padding: 18px 0; margin: 0; }
