@@ -1,91 +1,79 @@
-const CHAVE = "controle_financeiro_comunitario_v2";
+const CHAVE = "caixa_facil_v3";
 let lancamentos = JSON.parse(localStorage.getItem(CHAVE) || "[]");
+let tipoAtual = "entrada";
 
 const form = document.getElementById("form-lancamento");
+const btnEntrada = document.getElementById("btn-entrada");
+const btnSaida = document.getElementById("btn-saida");
 const lista = document.getElementById("lista-lancamentos");
 const elEntradas = document.getElementById("total-entradas");
 const elSaidas = document.getElementById("total-saidas");
 const elSaldo = document.getElementById("saldo");
-const elStatus = document.getElementById("status-caixa");
-const elContador = document.getElementById("contador-itens");
 
-function formatarBRL(valor) {
-  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+function setTipo(tipo) {
+  tipoAtual = tipo;
+  btnEntrada.className = "tipo-btn" + (tipo === "entrada" ? " ativo-verde" : "");
+  btnSaida.className = "tipo-btn" + (tipo === "saida" ? " ativo-vermelho" : "");
 }
 
-function salvarERenderizar() {
-  localStorage.setItem(CHAVE, JSON.stringify(lancamentos));
+btnEntrada.addEventListener("click", () => setTipo("entrada"));
+btnSaida.addEventListener("click", () => setTipo("saida"));
 
+function brl(v) {
+  return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function render() {
+  localStorage.setItem(CHAVE, JSON.stringify(lancamentos));
   let entradas = 0;
   let saidas = 0;
   lista.innerHTML = "";
 
-  if (lancamentos.length === 0) {
-    lista.innerHTML = '<p class="vazio">Nenhuma movimentação ainda. Use o formulário acima para começar.</p>';
+  if (!lancamentos.length) {
+    lista.innerHTML = '<p class="vazio">Nada anotado ainda.</p>';
   } else {
     lancamentos.forEach((item) => {
-      if (item.tipo === "entrada") entradas += item.valor;
+      const ganho = item.tipo === "entrada";
+      if (ganho) entradas += item.valor;
       else saidas += item.valor;
 
       const li = document.createElement("li");
-      const ehEntrada = item.tipo === "entrada";
-      const sinal = ehEntrada ? "+" : "-";
-      const rotulo = ehEntrada ? "Entrou" : "Saiu";
-
       li.innerHTML = `
         <div>
-          <span class="tag ${ehEntrada ? "tag-entrada" : "tag-saida"}">${rotulo}</span>
-          <strong>${item.descricao}</strong><br />
-          <small style="color:#94a3b8;">${item.data}</small>
+          <span class="nome">${item.descricao}</span>
+          <span class="hora">${item.data}</span>
         </div>
-        <span class="${ehEntrada ? "valor-entrada" : "valor-saida"}">
-          ${sinal} ${formatarBRL(item.valor)}
-        </span>
+        <span class="${ganho ? "mais" : "menos"}">${ganho ? "+" : "-"} ${brl(item.valor)}</span>
       `;
       lista.appendChild(li);
     });
   }
 
-  const saldo = entradas - saidas;
-  elEntradas.textContent = formatarBRL(entradas);
-  elSaidas.textContent = formatarBRL(saidas);
-  elSaldo.textContent = formatarBRL(saldo);
-  elContador.textContent = `${lancamentos.length} ${lancamentos.length === 1 ? "registro" : "registros"}`;
-
-  if (lancamentos.length === 0) {
-    elStatus.textContent = "Sem movimentações ainda";
-  } else if (saldo > 0) {
-    elStatus.textContent = "Caixa positivo (sobrou dinheiro)";
-  } else if (saldo < 0) {
-    elStatus.textContent = "Atenção: saiu mais do que entrou";
-  } else {
-    elStatus.textContent = "Caixa zerado (empatado)";
-  }
+  elEntradas.textContent = brl(entradas);
+  elSaidas.textContent = brl(saidas);
+  elSaldo.textContent = brl(entradas - saidas);
 }
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const descricao = document.getElementById("descricao").value.trim();
   const valor = parseFloat(document.getElementById("valor").value);
-  const tipo = document.getElementById("tipo").value;
   if (!descricao || Number.isNaN(valor) || valor <= 0) return;
 
   lancamentos.unshift({
     descricao,
     valor,
-    tipo,
-    data: new Date().toLocaleString("pt-BR")
+    tipo: tipoAtual,
+    data: new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })
   });
   form.reset();
-  salvarERenderizar();
+  setTipo("entrada");
+  render();
 });
 
 document.getElementById("btn-exportar").addEventListener("click", () => {
   const linhas = ["Data;Tipo;Descricao;Valor"];
-  lancamentos.forEach((i) => {
-    const tipoTexto = i.tipo === "entrada" ? "Entrada" : "Saida";
-    linhas.push(`${i.data};${tipoTexto};${i.descricao};${i.valor}`);
-  });
+  lancamentos.forEach((i) => linhas.push(`${i.data};${i.tipo === "entrada" ? "Ganhei" : "Gastei"};${i.descricao};${i.valor}`));
   const blob = new Blob(["\uFEFF" + linhas.join("\n")], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -96,9 +84,9 @@ document.getElementById("btn-exportar").addEventListener("click", () => {
 });
 
 document.getElementById("btn-limpar").addEventListener("click", () => {
-  if (!confirm("Apagar todas as movimentações do caixa?")) return;
+  if (!confirm("Apagar tudo?")) return;
   lancamentos = [];
-  salvarERenderizar();
+  render();
 });
 
-salvarERenderizar();
+render();
