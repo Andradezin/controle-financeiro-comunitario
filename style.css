@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111827;
+  color: #f9fafb;
+  font-size: 18px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+h1 { margin: 0 0 6px; font-size: 28px; }
+.sub { margin: 0 0 20px; color: #d1d5db; }
+.resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.card { background: #1f2937; border: 2px solid #374151; border-radius: 10px; padding: 14px; }
+.card span { display: block; font-size: 14px; color: #9ca3af; }
+.card strong { font-size: 22px; }
+.entrada strong { color: #34d399; }
+.saida strong { color: #f87171; }
+.saldo strong { color: #60a5fa; }
+.form-box, .lista-box {
+  background: #1f2937; border: 2px solid #374151; border-radius: 10px; padding: 16px; margin-bottom: 16px;
+}
+label { display: block; margin: 10px 0 4px; font-weight: bold; }
+input, select, button {
+  width: 100%; min-height: 48px; border-radius: 8px; font-size: 17px; padding: 10px 12px;
+}
+input, select { background: #111827; color: #fff; border: 1px solid #6b7280; }
+button { cursor: pointer; font-weight: bold; border: none; }
+.btn-principal { margin-top: 14px; background: #2563eb; color: #fff; }
+.acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.btn-secundario { background: #059669; color: #fff; }
+.btn-perigo { background: #dc2626; color: #fff; }
+ul { list-style: none; padding: 0; margin: 0; }
+li {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #111827; border: 1px solid #374151; border-radius: 8px; padding: 12px; margin-bottom: 8px;
+}
+.valor-entrada { color: #34d399; font-weight: bold; }
+.valor-saida { color: #f87171; font-weight: bold; }
+@media (max-width: 600px) { .resumo { grid-template-columns: 1fr; } }
