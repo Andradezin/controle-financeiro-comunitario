@@ -9,6 +9,7 @@ const lista = document.getElementById("lista-lancamentos");
 const elEntradas = document.getElementById("total-entradas");
 const elSaidas = document.getElementById("total-saidas");
 const elSaldo = document.getElementById("saldo");
+const boxSaldo = elSaldo.parentElement;
 
 function setTipo(tipo) {
   tipoAtual = tipo;
@@ -32,7 +33,7 @@ function render() {
   if (!lancamentos.length) {
     lista.innerHTML = '<p class="vazio">Nada anotado ainda.</p>';
   } else {
-    lancamentos.forEach((item) => {
+    lancamentos.forEach((item, idx) => {
       const ganho = item.tipo === "entrada";
       if (ganho) entradas += item.valor;
       else saidas += item.valor;
@@ -43,16 +44,29 @@ function render() {
           <span class="nome">${item.descricao}</span>
           <span class="hora">${item.data}</span>
         </div>
-        <span class="${ganho ? "mais" : "menos"}">${ganho ? "+" : "-"} ${brl(item.valor)}</span>
+        <div class="direita">
+          <span class="${ganho ? "mais" : "menos"}">${ganho ? "+" : "-"} ${brl(item.valor)}</span>
+          <button type="button" class="btn-apagar" data-idx="${idx}" title="Apagar item">×</button>
+        </div>
       `;
       lista.appendChild(li);
     });
   }
 
+  const saldo = entradas - saidas;
   elEntradas.textContent = brl(entradas);
   elSaidas.textContent = brl(saidas);
-  elSaldo.textContent = brl(entradas - saidas);
+  elSaldo.textContent = brl(saldo);
+  boxSaldo.classList.toggle("negativo", saldo < 0);
 }
+
+lista.addEventListener("click", (e) => {
+  const btn = e.target.closest(".btn-apagar");
+  if (!btn) return;
+  const idx = Number(btn.dataset.idx);
+  lancamentos.splice(idx, 1);
+  render();
+});
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
