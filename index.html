@@ -3,87 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Caixa Fácil — Controle Financeiro Comunitário</title>
+  <title>Caixa Fácil</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="container">
+  <main class="app">
     <header class="topo">
-      <span class="badge">Projeto de Extensão • ODS 8</span>
       <h1>Caixa Fácil</h1>
-      <p class="sub">
-        Controle simples do dinheiro do seu comércio ou casa: anote o que entrou,
-        o que saiu e veja na hora se está sobrando ou faltando.
-      </p>
+      <p>Ganhou ou gastou? Anote em 5 segundos.</p>
     </header>
 
-    <section class="explicacao" aria-label="Como funciona">
-      <strong>Como usar em 3 passos:</strong>
-      <ol>
-        <li>Escolha se o dinheiro <strong>entrou</strong> (venda, serviço) ou <strong>saiu</strong> (compra, conta).</li>
-        <li>Escreva o motivo e o valor, depois clique em <strong>Salvar no caixa</strong>.</li>
-        <li>Use <strong>Baixar planilha (CSV)</strong> para abrir no Excel ou Google Sheets.</li>
-      </ol>
-    </section>
-
-    <section class="resumo" aria-label="Resumo do caixa">
-      <div class="card entrada">
-        <span>Dinheiro que entrou</span>
+    <section class="placar">
+      <div class="box verde">
+        <span>Ganhei</span>
         <strong id="total-entradas">R$ 0,00</strong>
-        <small>Vendas e recebimentos</small>
       </div>
-      <div class="card saida">
-        <span>Dinheiro que saiu</span>
+      <div class="box vermelho">
+        <span>Gastei</span>
         <strong id="total-saidas">R$ 0,00</strong>
-        <small>Compras, aluguel e taxas</small>
       </div>
-      <div class="card saldo">
-        <span>O que sobrou (Saldo)</span>
+      <div class="box azul">
+        <span>Sobrou</span>
         <strong id="saldo">R$ 0,00</strong>
-        <small id="status-caixa">Sem movimentações ainda</small>
       </div>
     </section>
 
-    <section class="form-box" aria-label="Registrar movimentação">
-      <h2>Registrar movimentação</h2>
-      <form id="form-lancamento">
-        <label for="tipo">O que aconteceu com o dinheiro?</label>
-        <select id="tipo">
-          <option value="entrada">Entrou dinheiro (venda, pagamento de cliente)</option>
-          <option value="saida">Saiu dinheiro (compra de estoque, conta, entrega)</option>
-        </select>
+    <form id="form-lancamento" class="painel">
+      <div class="escolha">
+        <button type="button" id="btn-entrada" class="tipo-btn ativo-verde">+ Ganhei dinheiro</button>
+        <button type="button" id="btn-saida" class="tipo-btn">- Gastei dinheiro</button>
+      </div>
 
-        <label for="descricao">O que foi? (motivo)</label>
-        <input
-          type="text"
-          id="descricao"
-          placeholder="Ex.: Venda no balcão, compra de embalagens, conta de luz"
-          required
-        />
+      <input type="text" id="descricao" placeholder="Ex: venda, pão, gás..." required />
+      <input type="number" id="valor" step="0.01" min="0.01" placeholder="Valor (R$)" required />
+      <button type="submit" id="btn-salvar" class="salvar">Salvar</button>
+    </form>
 
-        <label for="valor">Quanto foi? (R$)</label>
-        <input type="number" id="valor" step="0.01" min="0.01" placeholder="Ex.: 45.00" required />
-
-        <button type="submit" class="btn-principal">Salvar no caixa</button>
-      </form>
-    </section>
-
-    <section class="acoes">
-      <button type="button" id="btn-exportar" class="btn-secundario">Baixar planilha (CSV)</button>
-      <button type="button" id="btn-limpar" class="btn-perigo">Zerar caixa</button>
-    </section>
-
-    <section class="lista-box" aria-label="Histórico de movimentações">
-      <div class="lista-topo">
-        <h2>Movimentações registradas</h2>
-        <span id="contador-itens">0 registros</span>
+    <section class="historico">
+      <div class="historico-topo">
+        <h2>Histórico</h2>
+        <div class="links">
+          <button type="button" id="btn-exportar" class="link-btn">CSV</button>
+          <button type="button" id="btn-limpar" class="link-btn perigo">Limpar</button>
+        </div>
       </div>
       <ul id="lista-lancamentos"></ul>
     </section>
-
-    <footer class="rodape">
-      Seus dados ficam salvos neste navegador (sem mensalidade). Para guardar fora daqui, baixe o CSV.
-    </footer>
   </main>
 
   <script src="app.js"></script>
