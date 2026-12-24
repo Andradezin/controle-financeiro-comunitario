@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle Financeiro Comunitário</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Controle Financeiro Comunitário</h1>
+    <p class="sub">Registe entradas e saídas de forma simples e rápida.</p>
+
+    <section class="resumo" aria-label="Resumo financeiro">
+      <div class="card entrada">
+        <span>Entradas</span>
+        <strong id="total-entradas">R$ 0,00</strong>
+      </div>
+      <div class="card saida">
+        <span>Saídas</span>
+        <strong id="total-saidas">R$ 0,00</strong>
+      </div>
+      <div class="card saldo">
+        <span>Saldo</span>
+        <strong id="saldo">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <section class="form-box" aria-label="Novo lançamento">
+      <h2>Novo lançamento</h2>
+      <form id="form-lancamento">
+        <label for="descricao">Descrição</label>
+        <input type="text" id="descricao" placeholder="Ex: Venda, compra de material..." required />
+
+        <label for="valor">Valor (R$)</label>
+        <input type="number" id="valor" step="0.01" min="0.01" placeholder="Ex: 50.00" required />
+
+        <label for="tipo">Tipo</label>
+        <select id="tipo">
+          <option value="entrada">Entrada (+)</option>
+          <option value="saida">Saída (-)</option>
+        </select>
+
+        <button type="submit" class="btn-principal">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="acoes">
+      <button type="button" id="btn-exportar" class="btn-secundario">Exportar CSV</button>
+      <button type="button" id="btn-limpar" class="btn-perigo">Limpar tudo</button>
+    </section>
+
+    <section class="lista-box" aria-label="Histórico">
+      <h2>Histórico</h2>
+      <ul id="lista-lancamentos"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
